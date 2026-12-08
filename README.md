@@ -38,12 +38,22 @@ In **Developer PowerShell for VS**:
 ```powershell
 cd C:\path\to\FirstSteamGame
 
-cmake --preset windows                 # 1. configure: generates a Visual Studio solution in build\ (first run downloads raylib)
+cmake --preset windows                 # 1. configure: makes a 64-bit Visual Studio solution in build\ (first run downloads raylib)
 cmake --build --preset windows-debug   # 2. compile
 .\build\Debug\FirstSteamGame.exe       # 3. play
 ```
 
 You only need step 1 again if you add new files to `CMakeLists.txt`. After editing code, just repeat steps 2 and 3.
+
+The `windows` preset uses **Visual Studio 2026** and always builds **64-bit (x64)**, whatever your terminal defaults to.
+On **Visual Studio 2022**, use `cmake --preset windows-vs2022` and `cmake --build --preset windows-vs2022-debug` instead.
+
+**If a build gets into a weird state** (for example after switching presets or Visual Studio versions, or link errors
+like `LNK4272 ... machine type 'x86' conflicts with ... 'x64'`), delete the build folder and start again from step 1:
+
+```powershell
+Remove-Item -Recurse -Force build
+```
 
 ### Build and run (Visual Studio IDE)
 
