@@ -1,0 +1,11 @@
+# Build output (CMake puts everything here; never commit it)
+build/
+out/
+
+# IDE / editor files
+.vs/
+.vscode/
+.idea/
+CMakeSettings.json
+CMakeUserPresets.json
+*.user
