@@ -57,8 +57,15 @@ Remove-Item -Recurse -Force build
 
 ### Build and run (Visual Studio IDE)
 
-After running step 1 above once, open the solution file in `build\` (`FirstSteamGame.sln`, or `FirstSteamGame.slnx` with Visual Studio 2026) in Visual Studio and press **F5**
-(Run with debugger) or **Ctrl+F5** (Run without debugger). `FirstSteamGame` is already set as the startup project.
+1. In Visual Studio, choose **File → Open → Folder...** and pick the `FirstSteamGame` folder (the one with `CMakeLists.txt`).
+2. In the toolbar's **configuration dropdown**, pick **"Visual Studio IDE: x64 Debug"** (preset `ide-debug`).
+   It's first in the list, so it's usually already selected. Wait for the Output window to say *CMake generation finished*.
+   (Don't pick the `windows` presets here: those are for the command line and Visual Studio can't launch them from Open Folder.)
+3. In the **startup item dropdown** (the green ▶ button), pick **FirstSteamGame.exe**.
+4. Press **F5** to build and run with the debugger, or **Ctrl+F5** to run without it.
+
+The IDE builds into `out\build\ide-debug\`, separately from the command-line `build\` folder, so the two never get in each other's way.
+If Visual Studio gets confused, use **Project → Delete Cache and Reconfigure**.
 
 ## Building on Linux / macOS
 
@@ -83,7 +90,7 @@ On Linux you need the X11/OpenGL dev packages first, e.g. on Ubuntu:
 
 ```
 CMakeLists.txt      Build recipe: C++ standard, warnings, downloads raylib
-CMakePresets.json   Named build configurations ("windows", "default")
+CMakePresets.json   Named build configurations ("ide-debug", "windows", "default", ...)
 src/main.cpp        Program entry point: creates the Game and runs it
 src/Game.h/.cpp     Owns the window and the player; runs the game loop
 src/Player.h/.cpp   The player square: input, movement, drawing
