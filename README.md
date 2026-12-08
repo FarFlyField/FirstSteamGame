@@ -7,22 +7,38 @@ Current state: a window, a game loop, and a player square you move with **WASD**
 
 ## Building on Windows
 
-### One-time setup
+### Prerequisites (one-time setup)
 
-1. Install **Visual Studio 2022** (the free Community edition is fine).
-   In the installer, tick the **"Desktop development with C++"** workload.
-   That gives you the compiler (MSVC) and CMake.
-2. Make sure **Git** is installed (`git --version` in a terminal). CMake uses it to
-   download raylib the first time you build.
+You need three things. CMake does **not** come with Git, so having Git Bash is not enough.
+
+1. **Visual Studio 2022 or newer** (e.g. Visual Studio 2026; the free Community edition is fine): <https://visualstudio.microsoft.com/vs/community/>.
+   In the installer, tick the **"Desktop development with C++"** workload and click Install.
+   This one workload gives you everything the build needs:
+   - **MSVC**, the C++ compiler
+   - **CMake**, the build tool (it's bundled; you don't install it separately)
+   - **Developer PowerShell for VS**, a terminal where `cmake` and the compiler are already on the PATH
+
+   Already have Visual Studio? Open the **Visual Studio Installer**, click **Modify**, and make sure that workload is ticked.
+2. **Git** (`git --version` should print a version). CMake uses it to download raylib on the first build.
+   You already have this if you cloned the repo.
+3. An internet connection for the first configure (to download raylib). After that it's cached in `build/`.
+
+**Check it worked:** search the Start menu for **"Developer PowerShell"**, open it, and run `cmake --version`.
+It should print `cmake version 3.25` or newer.
+
+> **Don't use Git Bash (MINGW64) for building.** Git Bash doesn't know where Visual Studio put CMake,
+> so you'll get `cmake: command not found`. It also treats `\` as an escape character, so
+> `.\build\Debug\FirstSteamGame.exe` turns into nonsense. Keep using Git Bash for `git` commands if you like,
+> but build in **Developer PowerShell for VS**.
 
 ### Build and run (command line)
 
-Open **"Developer PowerShell for VS 2022"** (from the Start menu), then:
+In **Developer PowerShell for VS**:
 
 ```powershell
 cd C:\path\to\FirstSteamGame
 
-cmake --preset windows                 # 1. configure: generates build\FirstSteamGame.sln (first run downloads raylib)
+cmake --preset windows                 # 1. configure: generates a Visual Studio solution in build\ (first run downloads raylib)
 cmake --build --preset windows-debug   # 2. compile
 .\build\Debug\FirstSteamGame.exe       # 3. play
 ```
@@ -31,7 +47,7 @@ You only need step 1 again if you add new files to `CMakeLists.txt`. After editi
 
 ### Build and run (Visual Studio IDE)
 
-After running step 1 above once, open `build\FirstSteamGame.sln` in Visual Studio and press **F5**
+After running step 1 above once, open the solution file in `build\` (`FirstSteamGame.sln`, or `FirstSteamGame.slnx` with Visual Studio 2026) in Visual Studio and press **F5**
 (Run with debugger) or **Ctrl+F5** (Run without debugger). `FirstSteamGame` is already set as the startup project.
 
 ## Building on Linux / macOS
