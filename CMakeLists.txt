@@ -44,6 +44,15 @@ add_executable(${PROJECT_NAME}
     src/Game.h
     src/Player.cpp
     src/Player.h
+    src/Enemy.cpp
+    src/Enemy.h
+    src/WaveManager.cpp
+    src/WaveManager.h
+    src/Menu.cpp
+    src/Menu.h
+    src/Bullet.h
+    src/Pickup.h
+    src/Random.h
     src/Window.h
 )
 
