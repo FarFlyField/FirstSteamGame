@@ -3,7 +3,16 @@
 A small 2D arena survival shooter written in modern C++20 with [raylib](https://www.raylib.com/),
 built with CMake. The long-term goal is to ship it on Steam.
 
-Current state: a window, a game loop, and a player square you move with **WASD**.
+Current state: a complete, small, playable game. Survive endless waves of enemies that get bigger and faster.
+Shoot them for points, grab the green health packs they sometimes drop, and try to beat your best score.
+
+What's in it:
+- A main menu, pause menu and game-over screen (keyboard or mouse)
+- Twin-stick style controls: WASD to move, mouse to aim, hold left click to fire
+- Three enemy types: **Chasers** (red), fast **Runners** (orange, from wave 2) and tough **Tanks** (purple, from wave 3)
+- Waves with a short break between them; each wave has more enemies that spawn faster
+- 5 hit points with a moment of invincibility after each hit, screen shake, hit flashes
+- Score, plus a high score saved to `highscore.txt` next to the game
 
 ## Building on Windows
 
@@ -83,16 +92,43 @@ On Linux you need the X11/OpenGL dev packages first, e.g. on Ubuntu:
 | Key | Action |
 | --- | --- |
 | W A S D | Move |
+| Mouse | Aim |
+| Left mouse button (hold) | Shoot |
+| Esc or P | Pause / resume |
+| W/S or arrows + Enter, or mouse click | Pick a menu option |
 | F11 | Toggle fullscreen |
-| Esc | Quit |
 
 ## Project layout
 
 ```
-CMakeLists.txt      Build recipe: C++ standard, warnings, downloads raylib
-CMakePresets.json   Named build configurations ("ide-debug", "windows", "default", ...)
-src/main.cpp        Program entry point: creates the Game and runs it
-src/Game.h/.cpp     Owns the window and the player; runs the game loop
-src/Player.h/.cpp   The player square: input, movement, drawing
-src/Window.h        RAII wrapper that opens/closes the raylib window
+CMakeLists.txt        Build recipe: C++ standard, warnings, downloads raylib
+CMakePresets.json     Named build configurations ("ide-debug", "windows", "default", ...)
+src/main.cpp          Program entry point: creates the Game and runs it
+src/Game.h/.cpp       The game loop, the state machine (menu/playing/paused/game over), collisions, HUD
+src/Player.h/.cpp     The player: movement, aiming, shooting, health
+src/Enemy.h/.cpp      Enemy types and their stats, chasing the player
+src/WaveManager.h/.cpp  When and where enemies spawn; the difficulty curve
+src/Menu.h/.cpp       A reusable list of buttons used by all three menus
+src/Bullet.h          A projectile (small struct, all in the header)
+src/Pickup.h          The health pack enemies drop
+src/Random.h          Random-number helpers built on <random>
+src/Window.h          RAII wrapper that opens/closes the raylib window
 ```
+
+## Reading the code (a suggested order)
+
+If you're learning C++ with this project, read the files in this order. Each one builds on ideas from the one before,
+and the comments explain new C++ features the first time they appear.
+
+1. **`main.cpp`** and **`Window.h`**: where the program starts, and RAII (cleanup that happens automatically).
+2. **`Bullet.h`**: a `struct`, default member values, `static constexpr` constants.
+3. **`Player.h` / `Player.cpp`**: classes, header vs. source files, `const` functions, passing by reference (`&`).
+4. **`Enemy.h` / `Enemy.cpp`**: `enum class`, `switch`, a stats struct to keep balance numbers in one place.
+5. **`Random.h`** and **`WaveManager.cpp`**: `<random>`, `namespace`, `emplace_back`, a difficulty curve.
+6. **`Menu.cpp`**: `std::vector<std::string>`, `std::move`, handling keyboard and mouse.
+7. **`Game.cpp`**: it all comes together. Look at `update()` (the state machine), `handleCollisions()`
+   (circle-vs-circle collision) and `removeDeadObjects()` (lambdas and `std::erase_if`).
+
+**Want to tweak the game?** The most fun numbers to change are in `statsFor()` in `Enemy.cpp` (enemy speed, size,
+health, points), `startNextWave()` in `WaveManager.cpp` (how hard waves get), and the constants at the top of `Player.h`
+(speed, fire rate, health).
