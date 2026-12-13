@@ -9,3 +9,6 @@ out/
 CMakeSettings.json
 CMakeUserPresets.json
 *.user
+
+# Saved by the game at runtime
+highscore.txt
